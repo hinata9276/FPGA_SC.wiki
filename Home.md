@@ -15,4 +15,7 @@ Here is the comparison of conventional SC to the MUX-based SC.
 
 4) It could MAC 32 parallel stochastic streams with just five broadcasted multiplier streams (>6x wire count reduction of the conventional SC), reducing place and route congestion in the FPGA. The separation of the multiplier makes the architecture extremely scalable on FPGA. The MUX selector stream could be shared across all parallel scan windows of the respective CNN filter. Thus, the efficiency could only increase as it gains more parallelisation, favouring the CNN algorithm.
 
+More details and an explanation can be found in my video.
+https://youtu.be/QlbzdmAUBvA
+
 ![image](https://raw.githubusercontent.com/hinata9276/FPGA_SC/refs/heads/main/MATLAB(new)/MNIST_SC/images/fig7xx.png)
