@@ -20,7 +20,7 @@ https://youtu.be/QlbzdmAUBvA
 
 | Methods | LUT6 count | LUT6 config | LUT6 function | I/O | multiplier bus | comment|
 |---------|-----------|------------|--------------|-----|-----------|------|
-| Conventional AND (no accumulate) | 1 | (2:1) | AND | 1:1 | 1 | |
+| Conventional AND                 | 1 | (2:1) | AND | 1:1 | 1 | |
 |                                  | 1 | (4:2) | AND | 2:2 | 2 | no accumulation |
 |                                  | 2 | (4:2) | AND | 4:4 | 4 | no accumulation |
 |                                  | 4 | (4:2) | AND | 8:8 | 8 | no accumulation |
