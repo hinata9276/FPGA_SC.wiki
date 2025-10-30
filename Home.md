@@ -18,25 +18,24 @@ Here is the comparison of conventional SC to the MUX-based SC.
 More details and an explanation can be found in my video.
 https://youtu.be/QlbzdmAUBvA
 
-| Methods | LUT6 count | LUT6 config | LUT6 function | I/O | multiplier bus width |
-|---------|-----------|------------|--------------|-----|-----------|
-| Conventional AND (no accumulate) | 1 | (2:1) | AND | 1:1 | 1 |
-|                                  | 1 | (4:2) | AND | 2:2 | 2 |
-|                                  | 2 | (4:2) | AND | 4:4 | 4 |
-|                                  | 4 | (4:2) | AND | 8:8 | 8 |
-|                                  | 8 | (4:2) | AND | 16:16 | 16 |
-|                                  | 16 | (4:2) | AND | 32:32 | 32 |
-| OR-based MAC with Unary coding   | 1 | (2:1) | AND | 1:1 | 1 |
-|                                  | 1 | (4:2) | AND + OR | 2:1 | 2 |
-|                                  | 2 | (4:2) | AND + OR | 4:1 | 4 |
-| MUX-based MAC                    | 1 | (2:1) | AND | 1:1 | 1 |
-|                                  | 1 | (4:2) | AND | 2:2 | 2 |
-|                                  | 1 | (3:1) | MUX2 | 2:1 | 1 |
-|                                  | 1 | (5:2)* | MUX2 | 4:2 | 1 |
-|                                  | 1 | (6:1) | MUX4 | 4:1 | 2 |
-|                                  | 2 | (6:1) | MUX8 | 8:1 | 3 |
-|                                  | 4 | (6:1) | MUX16 | 16:1 | 4 |
-|                                  | 8 | (6:1) | MUX32 | 32:1 | 5 |
+| Methods | LUT6 count | LUT6 config | LUT6 function | I/O | multiplier bus | comment|
+|---------|-----------|------------|--------------|-----|-----------|------|
+| Conventional AND (no accumulate) | 1 | (2:1) | AND | 1:1 | 1 | |
+|                                  | 1 | (4:2) | AND | 2:2 | 2 | no accumulation |
+|                                  | 2 | (4:2) | AND | 4:4 | 4 | no accumulation |
+|                                  | 4 | (4:2) | AND | 8:8 | 8 | no accumulation |
+|                                  | 8 | (4:2) | AND | 16:16 | 16 | no accumulation |
+|                                  | 16 | (4:2) | AND | 32:32 | 32 | no accumulation |
+| OR-based MAC with Unary coding   | 1 | (2:1) | AND | 1:1 | 1 | |
+|                                  | 1 | (4:2) | AND + OR | 2:1 | 2 | with accumulation |
+|                                  | 2 | (4:2) | AND + OR | 4:1 | 4 | with accumulation |
+| MUX-based MAC                    | 1 | (2:1) | AND | 1:1 | 1 | |
+|                                  | 1 | (3:1) | MUX2 | 2:1 | 1 | with accumulation |
+|                                  | 1 | (5:2)* | MUX2 | 4:2 | 1 | with accumulation |
+|                                  | 1 | (6:1) | MUX4 | 4:1 | 2 | with accumulation |
+|                                  | 2 | (6:1) | MUX8 | 8:1 | 3 | + CLB F7MUX |
+|                                  | 4 | (6:1) | MUX16 | 16:1 | 4 | + CLB F8MUX |
+|                                  | 8 | (6:1) | MUX32 | 32:1 | 5 | + CLB F9MUX or 1 extra LUT6 |
 
 *when the multiplier stream is shared
 
